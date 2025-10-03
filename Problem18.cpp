@@ -1,0 +1,47 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+double pi = 3.1415;
+double e = 2.7182;
+
+double seriesA(int n) {
+    float sum = 0;
+    for (int i=1; i<=n; i++) {
+        sum = sum + pi*pow(2, -i);
+    }
+    return sum;
+}
+double seriesB(int n) {
+    float sum = 1;
+    for (int i=1; i<=n; i++) {
+        sum = sum * pi/2 * pow(i, e);
+    }
+    return sum;
+}
+double seriesC(int n) {
+    float sum = 0;
+    for (int i=1; i<=n; i++) {
+        sum = sum + pow(-2, i)/(2*pi + i);
+    }
+    return sum;
+}
+double seriesD(int n) {
+    float sum = 0;
+    for (int i=1; i<=n; i++) {
+        sum = sum + 2*i*pi/pow(e,i);
+    }
+    return sqrt(sum);
+}
+
+int main() {
+    cout << "Enter number: ";
+    int n;
+    cin >> n;
+    cout << seriesA(n) << endl;
+    cout << seriesB(n) << endl;
+    cout << seriesC(n) << endl;
+    cout << seriesD(n) << endl;
+    return 0;
+}
